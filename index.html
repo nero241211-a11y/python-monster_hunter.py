@@ -1,0 +1,1028 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Aptos;
+	panose-1:2 11 0 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:"Apple Color Emoji";}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:8.0pt;
+	margin-left:0in;
+	line-height:115%;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+.MsoChpDefault
+	{font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 56.7pt 70.85pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;!DOCTYPE html&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;html lang=&quot;de&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;head&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;meta charset=&quot;UTF-8&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;meta name=&quot;viewport&quot;
+content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;title&gt;Wildlands - Monster
+Hunter&lt;/title&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;style&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>*{box-sizing:border-box}</span></p>
+
+<p class=MsoNormal><span lang=DE>body{</span></p>
+
+<p class=MsoNormal><span lang=DE>    margin:0;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#101713;</span></p>
+
+<p class=MsoNormal><span lang=DE>    color:white;</span></p>
+
+<p class=MsoNormal><span lang=DE>    font-family:Arial,sans-serif;</span></p>
+
+<p class=MsoNormal><span lang=DE>    overflow:hidden;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>#game{</span></p>
+
+<p class=MsoNormal><span lang=DE>    display:block;</span></p>
+
+<p class=MsoNormal><span lang=DE>    width:100vw;</span></p>
+
+<p class=MsoNormal><span lang=DE>    height:100vh;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#243c2b;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>#hud{</span></p>
+
+<p class=MsoNormal><span lang=DE>    position:absolute;</span></p>
+
+<p class=MsoNormal><span lang=DE>    top:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    left:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    width:250px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#101713dd;</span></p>
+
+<p class=MsoNormal><span lang=DE>    padding:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border:1px solid #879d70;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border-radius:10px;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>.bar{</span></p>
+
+<p class=MsoNormal><span lang=DE>    height:13px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#333;</span></p>
+
+<p class=MsoNormal><span lang=DE>    margin:5px 0 12px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border-radius:10px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    overflow:hidden;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>.fill{height:100%;transition:.2s}</span></p>
+
+<p class=MsoNormal><span lang=DE>#hp{background:#d93636;width:100%}</span></p>
+
+<p class=MsoNormal><span lang=DE>#stamina{background:#e5c34b;width:100%}</span></p>
+
+<p class=MsoNormal><span lang=DE>#monsterbar{background:#a83232;width:100%}</span></p>
+
+<p class=MsoNormal><span lang=DE>#boss{</span></p>
+
+<p class=MsoNormal><span lang=DE>    position:absolute;</span></p>
+
+<p class=MsoNormal><span lang=DE>    top:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    right:20px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    width:260px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#101713dd;</span></p>
+
+<p class=MsoNormal><span lang=DE>    padding:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border:1px solid #a34a3c;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border-radius:10px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    display:none;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>#controls{</span></p>
+
+<p class=MsoNormal><span lang=DE>    position:absolute;</span></p>
+
+<p class=MsoNormal><span lang=DE>    bottom:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    left:50%;</span></p>
+
+<p class=MsoNormal><span lang=DE>    transform:translateX(-50%);</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#101713dd;</span></p>
+
+<p class=MsoNormal><span lang=DE>    padding:12px 20px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border-radius:10px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    text-align:center;</span></p>
+
+<p class=MsoNormal><span lang=DE>    font-size:13px;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>#message{</span></p>
+
+<p class=MsoNormal><span lang=DE>    position:absolute;</span></p>
+
+<p class=MsoNormal><span lang=DE>    top:40%;</span></p>
+
+<p class=MsoNormal><span lang=DE>    width:100%;</span></p>
+
+<p class=MsoNormal><span lang=DE>    text-align:center;</span></p>
+
+<p class=MsoNormal><span lang=DE>    font-size:30px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    font-weight:bold;</span></p>
+
+<p class=MsoNormal><span lang=DE>    pointer-events:none;</span></p>
+
+<p class=MsoNormal><span lang=DE>    text-shadow:2px 2px 5px black;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>#menu{</span></p>
+
+<p class=MsoNormal><span lang=DE>    position:absolute;</span></p>
+
+<p class=MsoNormal><span lang=DE>    inset:0;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#101713ee;</span></p>
+
+<p class=MsoNormal><span lang=DE>    display:flex;</span></p>
+
+<p class=MsoNormal><span lang=DE>    justify-content:center;</span></p>
+
+<p class=MsoNormal><span lang=DE>    align-items:center;</span></p>
+
+<p class=MsoNormal><span lang=DE>    flex-direction:column;</span></p>
+
+<p class=MsoNormal><span lang=DE>    text-align:center;</span></p>
+
+<p class=MsoNormal><span lang=DE>    z-index:5;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>h1{font-size:48px;color:#c5a75b;margin-bottom:5px}</span></p>
+
+<p class=MsoNormal><span lang=DE>button{</span></p>
+
+<p class=MsoNormal><span lang=DE>    padding:14px 30px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#a77b32;</span></p>
+
+<p class=MsoNormal><span lang=DE>    color:white;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border:0;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border-radius:7px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    font-size:18px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    cursor:pointer;</span></p>
+
+<p class=MsoNormal><span lang=DE>    margin:10px;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>button:hover{background:#d39c45}</span></p>
+
+<p class=MsoNormal><span lang=DE>#loot{</span></p>
+
+<p class=MsoNormal><span lang=DE>    position:absolute;</span></p>
+
+<p class=MsoNormal><span lang=DE>    right:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    bottom:15px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    background:#101713dd;</span></p>
+
+<p class=MsoNormal><span lang=DE>    padding:12px;</span></p>
+
+<p class=MsoNormal><span lang=DE>    border-radius:8px;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/style&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/head&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;body&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;canvas
+id=&quot;game&quot;&gt;&lt;/canvas&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;div id=&quot;menu&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;h1&gt;WILDLANDS&lt;/h1&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;MONSTER HUNTER
+ADVENTURE&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;Jage Monster. Sammle Materialien.
+Werde stärker.&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;button
+onclick=&quot;startGame()&quot;&gt;JAGD STARTEN&lt;/button&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;WASD = Bewegung | SPACE = Angriff
+| E = Ausweichen | H = Heilen&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;div id=&quot;hud&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;b&gt;</span><span lang=DE
+style='font-family:"Apple Color Emoji"'>⚔</span><span lang=DE> JÄGER&lt;/b&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;Leben&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;div class=&quot;bar&quot;&gt;&lt;div
+id=&quot;hp&quot; class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;Ausdauer&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;div class=&quot;bar&quot;&gt;&lt;div
+id=&quot;stamina&quot; class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;</span><span lang=DE
+style='font-family:"Apple Color Emoji"'>❤️</span><span lang=DE> Heiltränke:
+&lt;span id=&quot;potions&quot;&gt;3&lt;/span&gt;&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;</span><span lang=DE
+style='font-family:"Apple Color Emoji"'>&#128142;</span><span lang=DE>
+Materialien: &lt;span id=&quot;materials&quot;&gt;0&lt;/span&gt;&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;p&gt;</span><span lang=DE
+style='font-family:"Apple Color Emoji"'>⚔</span><span lang=DE> Schaden:
+&lt;span id=&quot;damage&quot;&gt;20&lt;/span&gt;&lt;/p&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;div id=&quot;boss&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;b
+id=&quot;monstername&quot;&gt;MONSTER&lt;/b&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;div class=&quot;bar&quot;&gt;&lt;div
+id=&quot;monsterbar&quot; class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;span
+id=&quot;monsterhp&quot;&gt;&lt;/span&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;div id=&quot;message&quot;&gt;&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;div id=&quot;loot&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    &lt;button
+onclick=&quot;upgrade()&quot;&gt;</span><span lang=DE style='font-family:"Apple Color Emoji"'>⚒</span><span
+lang=DE> Waffe verbessern (5 Materialien)&lt;/button&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;div id=&quot;controls&quot;&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>    WASD: Bewegen | SPACE: Angreifen | E:
+Ausweichen | H: Heiltrank</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/div&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;script&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>const
+canvas=document.getElementById(&quot;game&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>const ctx=canvas.getContext(&quot;2d&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function resize(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    canvas.width=innerWidth;</span></p>
+
+<p class=MsoNormal><span lang=DE>    canvas.height=innerHeight;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>resize();</span></p>
+
+<p class=MsoNormal><span lang=DE>window.addEventListener(&quot;resize&quot;,resize);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>let
+player={x:400,y:300,hp:100,maxHp:100,stamina:100,damage:20,potions:3,materials:0};</span></p>
+
+<p class=MsoNormal><span lang=DE>let monster=null;</span></p>
+
+<p class=MsoNormal><span lang=DE>let keys={};</span></p>
+
+<p class=MsoNormal><span lang=DE>let running=false;</span></p>
+
+<p class=MsoNormal><span lang=DE>let gameOver=false;</span></p>
+
+<p class=MsoNormal><span lang=DE>let attackCooldown=0;</span></p>
+
+<p class=MsoNormal><span lang=DE>let dodgeCooldown=0;</span></p>
+
+<p class=MsoNormal><span lang=DE>let particles=[];</span></p>
+
+<p class=MsoNormal><span lang=DE>let message=&quot;&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>let messageTimer=0;</span></p>
+
+<p class=MsoNormal><span lang=DE>let camera={x:0,y:0};</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>const monsterTypes=[</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+{name:&quot;JAGRAS&quot;,hp:80,damage:8,size:27,color:&quot;#d1a342&quot;,reward:3,speed:1},</span></p>
+
+<p class=MsoNormal><span lang=DE>    {name:&quot;ANJANATH&quot;,hp:160,damage:15,size:42,color:&quot;#b95735&quot;,reward:6,speed:1.3},</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+{name:&quot;RATHALOS&quot;,hp:250,damage:22,size:48,color:&quot;#b52e28&quot;,reward:10,speed:1.6},</span></p>
+
+<p class=MsoNormal><span lang=DE>    {name:&quot;ELDER
+DRAGON&quot;,hp:400,damage:30,size:60,color:&quot;#7956b5&quot;,reward:20,speed:1.8}</span></p>
+
+<p class=MsoNormal><span lang=DE>];</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function spawnMonster(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    let
+type=monsterTypes[Math.floor(Math.random()*monsterTypes.length)];</span></p>
+
+<p class=MsoNormal><span lang=DE>    monster={</span></p>
+
+<p class=MsoNormal><span lang=DE>        ...type,</span></p>
+
+<p class=MsoNormal><span lang=DE>        maxHp:type.hp,</span></p>
+
+<p class=MsoNormal><span lang=DE>        x:player.x+Math.random()*400-200,</span></p>
+
+<p class=MsoNormal><span lang=DE>        y:player.y+Math.random()*400-200,</span></p>
+
+<p class=MsoNormal><span lang=DE>        attackCooldown:0,</span></p>
+
+<p class=MsoNormal><span lang=DE>        hitFlash:0</span></p>
+
+<p class=MsoNormal><span lang=DE>    };</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+document.getElementById(&quot;boss&quot;).style.display=&quot;block&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    say(&quot;Ein &quot;+monster.name+&quot;
+erscheint!&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function startGame(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    document.getElementById(&quot;menu&quot;).style.display=&quot;none&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    player.x=canvas.width/2;</span></p>
+
+<p class=MsoNormal><span lang=DE>    player.y=canvas.height/2;</span></p>
+
+<p class=MsoNormal><span lang=DE>    running=true;</span></p>
+
+<p class=MsoNormal><span lang=DE>    gameOver=false;</span></p>
+
+<p class=MsoNormal><span lang=DE>    spawnMonster();</span></p>
+
+<p class=MsoNormal><span lang=DE>    loop();</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>window.addEventListener(&quot;keydown&quot;,e=&gt;{</span></p>
+
+<p class=MsoNormal><span lang=DE>    keys[e.key.toLowerCase()]=true;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+if(e.code===&quot;Space&quot;)e.preventDefault();</span></p>
+
+<p class=MsoNormal><span lang=DE>});</span></p>
+
+<p class=MsoNormal><span lang=DE>window.addEventListener(&quot;keyup&quot;,e=&gt;{</span></p>
+
+<p class=MsoNormal><span lang=DE>    keys[e.key.toLowerCase()]=false;</span></p>
+
+<p class=MsoNormal><span lang=DE>});</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function say(text){</span></p>
+
+<p class=MsoNormal><span lang=DE>    message=text;</span></p>
+
+<p class=MsoNormal><span lang=DE>    messageTimer=100;</span></p>
+
+<p class=MsoNormal><span lang=DE>    document.getElementById(&quot;message&quot;).textContent=text;</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function attack(){</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+if(attackCooldown&gt;0||player.stamina&lt;15||!monster)return;</span></p>
+
+<p class=MsoNormal><span lang=DE>    attackCooldown=30;</span></p>
+
+<p class=MsoNormal><span lang=DE>    player.stamina-=15;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    let
+dist=Math.hypot(monster.x-player.x,monster.y-player.y);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(dist&lt;85){</span></p>
+
+<p class=MsoNormal><span lang=DE>        monster.hp-=player.damage;</span></p>
+
+<p class=MsoNormal><span lang=DE>        monster.hitFlash=8;</span></p>
+
+<p class=MsoNormal><span lang=DE>        say(&quot;TREFFER!
+-&quot;+player.damage);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>        for(let i=0;i&lt;12;i++){</span></p>
+
+<p class=MsoNormal><span lang=DE>            particles.push({</span></p>
+
+<p class=MsoNormal><span lang=DE>                x:monster.x,y:monster.y,</span></p>
+
+<p class=MsoNormal><span lang=DE>                vx:Math.random()*8-4,</span></p>
+
+<p class=MsoNormal><span lang=DE>                vy:Math.random()*8-4,</span></p>
+
+<p class=MsoNormal><span lang=DE>                life:20</span></p>
+
+<p class=MsoNormal><span lang=DE>            });</span></p>
+
+<p class=MsoNormal><span lang=DE>        }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>        if(monster.hp&lt;=0){</span></p>
+
+<p class=MsoNormal><span lang=DE>            player.materials+=monster.reward;</span></p>
+
+<p class=MsoNormal><span lang=DE>            say(monster.name+&quot; BESIEGT!
++&quot;+monster.reward+&quot; MATERIALIEN&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>            monster=null;</span></p>
+
+<p class=MsoNormal><span lang=DE>            document.getElementById(&quot;boss&quot;).style.display=&quot;none&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>            setTimeout(()=&gt;{</span></p>
+
+<p class=MsoNormal><span lang=DE>               
+if(running&amp;&amp;!gameOver)spawnMonster();</span></p>
+
+<p class=MsoNormal><span lang=DE>            },2000);</span></p>
+
+<p class=MsoNormal><span lang=DE>        }</span></p>
+
+<p class=MsoNormal><span lang=DE>    }else{</span></p>
+
+<p class=MsoNormal><span lang=DE>        say(&quot;Daneben!&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function heal(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(player.potions&gt;0&amp;&amp;player.hp&lt;player.maxHp){</span></p>
+
+<p class=MsoNormal><span lang=DE>        player.potions--;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+player.hp=Math.min(player.maxHp,player.hp+40);</span></p>
+
+<p class=MsoNormal><span lang=DE>        say(&quot;Heiltrank benutzt!&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function dodge(){</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+if(dodgeCooldown&gt;0||player.stamina&lt;25)return;</span></p>
+
+<p class=MsoNormal><span lang=DE>    dodgeCooldown=50;</span></p>
+
+<p class=MsoNormal><span lang=DE>    player.stamina-=25;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    let dx=(keys.d?1:0)-(keys.a?1:0);</span></p>
+
+<p class=MsoNormal><span lang=DE>    let dy=(keys.s?1:0)-(keys.w?1:0);</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(dx===0&amp;&amp;dy===0)dx=1;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    let len=Math.hypot(dx,dy);</span></p>
+
+<p class=MsoNormal><span lang=DE>    player.x+=dx/len*110;</span></p>
+
+<p class=MsoNormal><span lang=DE>    player.y+=dy/len*110;</span></p>
+
+<p class=MsoNormal><span lang=DE>    say(&quot;AUSGEWICHEN!&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function upgrade(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(player.materials&gt;=5){</span></p>
+
+<p class=MsoNormal><span lang=DE>        player.materials-=5;</span></p>
+
+<p class=MsoNormal><span lang=DE>        player.damage+=10;</span></p>
+
+<p class=MsoNormal><span lang=DE>        say(&quot;WAFFE VERBESSERT! +10
+SCHADEN&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>        updateHUD();</span></p>
+
+<p class=MsoNormal><span lang=DE>    }else{</span></p>
+
+<p class=MsoNormal><span lang=DE>        say(&quot;NICHT GENUG
+MATERIALIEN!&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function updateHUD(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    document.getElementById(&quot;hp&quot;).style.width=(player.hp/player.maxHp*100)+&quot;%&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+document.getElementById(&quot;stamina&quot;).style.width=player.stamina+&quot;%&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+document.getElementById(&quot;potions&quot;).textContent=player.potions;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+document.getElementById(&quot;materials&quot;).textContent=player.materials;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+document.getElementById(&quot;damage&quot;).textContent=player.damage;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(monster){</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+document.getElementById(&quot;monstername&quot;).textContent=monster.name;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+document.getElementById(&quot;monsterhp&quot;).textContent=Math.max(0,monster.hp)+&quot;
+/ &quot;+monster.maxHp+&quot; HP&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+document.getElementById(&quot;monsterbar&quot;).style.width=</span></p>
+
+<p class=MsoNormal><span lang=DE>           
+Math.max(0,monster.hp/monster.maxHp*100)+&quot;%&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function update(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(!running||gameOver)return;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    let speed=3.5;</span></p>
+
+<p class=MsoNormal><span lang=DE>    let dx=(keys.d?1:0)-(keys.a?1:0);</span></p>
+
+<p class=MsoNormal><span lang=DE>    let dy=(keys.s?1:0)-(keys.w?1:0);</span></p>
+
+<p class=MsoNormal><span lang=DE>    let len=Math.hypot(dx,dy);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(len&gt;0){</span></p>
+
+<p class=MsoNormal><span lang=DE>        player.x+=dx/len*speed;</span></p>
+
+<p class=MsoNormal><span lang=DE>        player.y+=dy/len*speed;</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(keys[&quot;
+&quot;]||keys.space)attack();</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(keys.h){heal();keys.h=false}</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(keys.e){dodge();keys.e=false}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+player.stamina=Math.min(100,player.stamina+0.15);</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+attackCooldown=Math.max(0,attackCooldown-1);</span></p>
+
+<p class=MsoNormal><span lang=DE>    dodgeCooldown=Math.max(0,dodgeCooldown-1);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(monster){</span></p>
+
+<p class=MsoNormal><span lang=DE>        let mx=player.x-monster.x;</span></p>
+
+<p class=MsoNormal><span lang=DE>        let my=player.y-monster.y;</span></p>
+
+<p class=MsoNormal><span lang=DE>        let dist=Math.hypot(mx,my);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>        if(dist&gt;monster.size+25){</span></p>
+
+<p class=MsoNormal><span lang=DE>            monster.x+=mx/dist*monster.speed;</span></p>
+
+<p class=MsoNormal><span lang=DE>            monster.y+=my/dist*monster.speed;</span></p>
+
+<p class=MsoNormal><span lang=DE>        }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>        monster.attackCooldown--;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+if(dist&lt;monster.size+35&amp;&amp;monster.attackCooldown&lt;=0){</span></p>
+
+<p class=MsoNormal><span lang=DE>            monster.attackCooldown=70;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>            if(dodgeCooldown&lt;=0){</span></p>
+
+<p class=MsoNormal><span lang=DE>                player.hp-=monster.damage;</span></p>
+
+<p class=MsoNormal><span lang=DE>                say(monster.name+&quot; trifft
+dich! -&quot;+monster.damage+&quot; HP&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>            }else{</span></p>
+
+<p class=MsoNormal><span lang=DE>                say(&quot;ANGRIFF
+VERFEHLT!&quot;);</span></p>
+
+<p class=MsoNormal><span lang=DE>            }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>            if(player.hp&lt;=0){</span></p>
+
+<p class=MsoNormal><span lang=DE>                player.hp=0;</span></p>
+
+<p class=MsoNormal><span lang=DE>                gameOver=true;</span></p>
+
+<p class=MsoNormal><span lang=DE>                running=false;</span></p>
+
+<p class=MsoNormal><span lang=DE>                document.getElementById(&quot;menu&quot;).style.display=&quot;flex&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>               
+document.querySelector(&quot;#menu h1&quot;).textContent=&quot;GAME OVER&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>               
+document.querySelector(&quot;#menu p&quot;).textContent=&quot;Deine Jagd ist
+vorbei.&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>                document.querySelector(&quot;#menu
+button&quot;).textContent=&quot;NOCHMAL SPIELEN&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>            }</span></p>
+
+<p class=MsoNormal><span lang=DE>        }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+if(monster.hitFlash&gt;0)monster.hitFlash--;</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    particles.forEach(p=&gt;{</span></p>
+
+<p class=MsoNormal><span lang=DE>        p.x+=p.vx;p.y+=p.vy;p.life--;</span></p>
+
+<p class=MsoNormal><span lang=DE>    });</span></p>
+
+<p class=MsoNormal><span lang=DE>    particles=particles.filter(p=&gt;p.life&gt;0);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(messageTimer&gt;0)messageTimer--;</span></p>
+
+<p class=MsoNormal><span lang=DE>    else
+document.getElementById(&quot;message&quot;).textContent=&quot;&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    updateHUD();</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function drawTree(x,y){</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillStyle=&quot;#543c25&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillRect(x-7,y-5,14,30);</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillStyle=&quot;#173b28&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.beginPath();</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.arc(x,y-15,27,0,Math.PI*2);</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fill();</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillStyle=&quot;#285638&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.beginPath();</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.arc(x-10,y-25,17,0,Math.PI*2);</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fill();</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function draw(){</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+ctx.clearRect(0,0,canvas.width,canvas.height);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    camera.x=player.x-canvas.width/2;</span></p>
+
+<p class=MsoNormal><span lang=DE>    camera.y=player.y-canvas.height/2;</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.save();</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.translate(-camera.x,-camera.y);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillStyle=&quot;#294b32&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+ctx.fillRect(camera.x,camera.y,canvas.width,canvas.height);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    // Wald</span></p>
+
+<p class=MsoNormal><span lang=DE>    for(let x=Math.floor(camera.x/100)*100;x&lt;camera.x+canvas.width+100;x+=100){</span></p>
+
+<p class=MsoNormal><span lang=DE>        for(let
+y=Math.floor(camera.y/100)*100;y&lt;camera.y+canvas.height+100;y+=100){</span></p>
+
+<p class=MsoNormal><span lang=DE>            let
+seed=Math.abs(Math.sin(x*12.3+y*45.6));</span></p>
+
+<p class=MsoNormal><span lang=DE>           
+if(seed&gt;0.45)drawTree(x+seed*35,y+seed*35);</span></p>
+
+<p class=MsoNormal><span lang=DE>        }</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    // Spieler</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillStyle=&quot;#d4d0b8&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.beginPath();</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.arc(player.x,player.y,15,0,Math.PI*2);</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fill();</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.fillStyle=&quot;#9b3330&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>   
+ctx.fillRect(player.x-12,player.y-15,24,12);</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    // Schwert</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.strokeStyle=&quot;#ddd&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.lineWidth=5;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.beginPath();</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.moveTo(player.x+10,player.y);</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.lineTo(player.x+34,player.y-15);</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.stroke();</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    // Monster</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(monster){</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fillStyle=monster.hitFlash&gt;0?&quot;white&quot;:monster.color;</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.beginPath();</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+ctx.arc(monster.x,monster.y,monster.size,0,Math.PI*2);</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fill();</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fillStyle=&quot;#ffdd66&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.beginPath();</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+ctx.arc(monster.x-10,monster.y-8,5,0,Math.PI*2);</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.arc(monster.x+10,monster.y-8,5,0,Math.PI*2);</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fill();</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fillStyle=&quot;black&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+ctx.fillRect(monster.x-35,monster.y-monster.size-18,70,7);</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fillStyle=&quot;#dc3434&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>       
+ctx.fillRect(monster.x-35,monster.y-monster.size-18,</span></p>
+
+<p class=MsoNormal><span lang=DE>           
+70*Math.max(0,monster.hp/monster.maxHp),7);</span></p>
+
+<p class=MsoNormal><span lang=DE>    }</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    particles.forEach(p=&gt;{</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fillStyle=&quot;#ffbd58&quot;;</span></p>
+
+<p class=MsoNormal><span lang=DE>        ctx.fillRect(p.x,p.y,5,5);</span></p>
+
+<p class=MsoNormal><span lang=DE>    });</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>    ctx.restore();</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=DE>function loop(){</span></p>
+
+<p class=MsoNormal><span lang=DE>    if(!running)return;</span></p>
+
+<p class=MsoNormal><span lang=DE>    update();</span></p>
+
+<p class=MsoNormal><span lang=DE>    draw();</span></p>
+
+<p class=MsoNormal><span lang=DE>    requestAnimationFrame(loop);</span></p>
+
+<p class=MsoNormal><span lang=DE>}</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/script&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/body&gt;</span></p>
+
+<p class=MsoNormal><span lang=DE>&lt;/html&gt;</span></p>
+
+</div>
+
+</body>
+
+</html>
